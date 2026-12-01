@@ -1,16 +1,11 @@
 name: Lint, Test, and Build
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize, reopened]
+on: push
 
 jobs:
   fix:
     name: Check Ruff Fix
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
       pull-requests: write
@@ -47,7 +42,7 @@ jobs:
 
   test:
     name: Run Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
@@ -90,7 +85,7 @@ jobs:
   
   llm_call_test:
     name: Run Tests with Real LM
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       ollama:
         image: ollama/ollama:latest
@@ -128,7 +123,7 @@ jobs:
 
   build_package:
     name: Build Package
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
